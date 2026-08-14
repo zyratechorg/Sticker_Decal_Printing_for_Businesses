@@ -32,28 +32,29 @@
     }
     
     .masonry-grid {
-      column-count: 3;
-      column-gap: var(--spacing-lg);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-lg);
     }
     @media (max-width: 1024px) {
-      .masonry-grid { column-count: 2; }
+      .masonry-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .masonry-grid { column-count: 1; }
+      .masonry-grid { grid-template-columns: 1fr; }
     }
     
     .masonry-item {
-      break-inside: avoid;
-      margin-bottom: var(--spacing-lg);
       border-radius: var(--radius-md);
       overflow: hidden;
       position: relative;
       background: var(--color-surface);
       cursor: pointer;
+      aspect-ratio: 4 / 3;
     }
     .masonry-img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
       transition: transform 0.5s ease;
     }
@@ -144,7 +145,7 @@
         </div>
 
         <div class="masonry-item">
-          <img src="https://images.unsplash.com/photo-1610444391696-651ec3839218?auto=format&fit=crop&w=600&q=80" alt="Window Decals" class="masonry-img">
+          <img src="images/window_decals.jpg" alt="Window Decals" class="masonry-img">
           <div class="masonry-overlay">
             <div class="masonry-title">Retail Storefront Promotion</div>
             <div class="masonry-meta">Large Format Perforated Vinyl</div>
@@ -152,7 +153,7 @@
         </div>
 
         <div class="masonry-item">
-          <img src="https://images.unsplash.com/photo-1558137623-ce933996c730?auto=format&fit=crop&w=600&q=80" alt="Honey Jars" class="masonry-img">
+          <img src="images/honey_jar_labels.jpg" alt="Honey Jars" class="masonry-img">
           <div class="masonry-overlay">
             <div class="masonry-title">Local Honey Jars</div>
             <div class="masonry-meta">Clear BOPP, White Ink Underlay</div>

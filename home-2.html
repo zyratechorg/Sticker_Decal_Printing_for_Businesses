@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -9,12 +10,16 @@
   <link rel="stylesheet" href="css/style.css">
   <style>
     @media (max-width: 768px) {
-      .step-card { margin-bottom: var(--spacing-md); }
+      .step-card {
+        margin-bottom: var(--spacing-md);
+      }
     }
+
     .step-card {
       border-left: 4px solid var(--color-accent);
       padding-left: var(--spacing-md);
     }
+
     .pricing-card {
       text-align: center;
       border: 1px solid var(--color-border);
@@ -22,18 +27,30 @@
       padding: var(--spacing-xl) var(--spacing-lg);
       background-color: var(--color-surface);
     }
-    .pricing-card h3 { font-size: 1.5rem; }
-    .pricing-card .price { font-size: 2rem; font-weight: 800; margin: 1rem 0; color: var(--color-primary); }
+
+    .pricing-card h3 {
+      font-size: 1.5rem;
+    }
+
+    .pricing-card .price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 1rem 0;
+      color: var(--color-primary);
+    }
   </style>
 </head>
+
 <body>
 
   <!-- Centered Hero -->
-  <section class="page-hero fade-in" style="background-image: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&q=80'); padding: calc(var(--spacing-xl) * 4) 0;">
+  <section class="page-hero fade-in"
+    style="background-image: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&q=80'); padding: calc(var(--spacing-xl) * 4) 0;">
     <div class="container text-center">
       <h1 style="font-size: clamp(3rem, 6vw, 4.5rem);">Precision Print Manufacturing.</h1>
       <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto 2rem; color: rgba(255,255,255,0.9);">
-        Engineering high-performance labels and decals for global brands. From initial proof to final roll, we control every detail.
+        Engineering high-performance labels and decals for global brands. From initial proof to final roll, we control
+        every detail.
       </p>
       <div style="display: flex; gap: 1rem; justify-content: center;">
         <a href="contact.html" class="btn btn-primary">Start Your Order</a>
@@ -75,22 +92,27 @@
       <h2 class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">The Production Process</h2>
       <div class="grid grid-4">
         <div class="step-card fade-in">
-          <span style="font-size: 2rem; font-weight: 800; color: var(--color-accent); opacity: 0.5;">01</span>
+          <img src="https://images.pexels.com/photos/5530196/pexels-photo-5530196.jpeg" alt="Design process"
+            style="width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;">
           <h3>Upload Your Design</h3>
           <p class="text-muted">Submit your vector files through our secure portal.</p>
         </div>
         <div class="step-card fade-in">
-          <span style="font-size: 2rem; font-weight: 800; color: var(--color-accent); opacity: 0.5;">02</span>
+          <img src="https://images.pexels.com/photos/4977410/pexels-photo-4977410.jpeg" alt="Material selection"
+            style="width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;">
           <h3>Choose Material</h3>
           <p class="text-muted">Select from our extensive library of substrates and adhesives.</p>
         </div>
         <div class="step-card fade-in">
-          <span style="font-size: 2rem; font-weight: 800; color: var(--color-accent); opacity: 0.5;">03</span>
+          <img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=600&q=80"
+            alt="Reviewing proofs"
+            style="width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;">
           <h3>Approve Your Proof</h3>
           <p class="text-muted">Review digital or physical proofs for color accuracy.</p>
         </div>
         <div class="step-card fade-in">
-          <span style="font-size: 2rem; font-weight: 800; color: var(--color-accent); opacity: 0.5;">04</span>
+          <img src="https://images.pexels.com/photos/7843991/pexels-photo-7843991.jpeg" alt="Shipping boxes"
+            style="width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;">
           <h3>Print & Deliver</h3>
           <p class="text-muted">We manufacture your order and ship via expedited freight.</p>
         </div>
@@ -119,7 +141,8 @@
         </ul>
       </div>
       <div class="fade-in">
-        <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=800&q=80" alt="Print Quality Detail">
+        <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=800&q=80"
+          alt="Print Quality Detail">
       </div>
     </div>
   </section>
@@ -163,19 +186,40 @@
       <h2 class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">Client Success</h2>
       <div class="grid grid-3">
         <div class="card fade-in">
-          <p style="font-style: italic; margin-bottom: 1rem;">"Apex completely streamlined our packaging process. The label adhesion holds up perfectly in cold storage."</p>
-          <strong>Sarah Jenkins</strong>
-          <span class="text-muted" style="display: block; font-size: 0.875rem;">Operations Manager, FreshFood Co.</span>
+          <p style="font-style: italic; margin-bottom: 1.5rem;">"Apex completely streamlined our packaging process. The
+            label adhesion holds up perfectly in cold storage."</p>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
+              alt="Sarah Jenkins" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+            <div>
+              <strong style="display: block;">Sarah Jenkins</strong>
+              <span class="text-muted" style="font-size: 0.875rem;">Operations Manager, FreshFood Co.</span>
+            </div>
+          </div>
         </div>
         <div class="card fade-in">
-          <p style="font-style: italic; margin-bottom: 1rem;">"The color consistency across a 500k unit run was astonishing. Exactly matched our brand Pantone."</p>
-          <strong>David Chen</strong>
-          <span class="text-muted" style="display: block; font-size: 0.875rem;">Creative Director, Luxe Cosmetics</span>
+          <p style="font-style: italic; margin-bottom: 1.5rem;">"The color consistency across a 500k unit run was
+            astonishing. Exactly matched our brand Pantone."</p>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+              alt="David Chen" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+            <div>
+              <strong style="display: block;">David Chen</strong>
+              <span class="text-muted" style="font-size: 0.875rem;">Creative Director, Luxe Cosmetics</span>
+            </div>
+          </div>
         </div>
         <div class="card fade-in">
-          <p style="font-style: italic; margin-bottom: 1rem;">"Fastest turnaround in the industry. They delivered our promotional decals just in time for the expo."</p>
-          <strong>Amanda Reyes</strong>
-          <span class="text-muted" style="display: block; font-size: 0.875rem;">Event Coordinator, TechSummit</span>
+          <p style="font-style: italic; margin-bottom: 1.5rem;">"Fastest turnaround in the industry. They delivered our
+            promotional decals just in time for the expo."</p>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80"
+              alt="Amanda Reyes" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+            <div>
+              <strong style="display: block;">Amanda Reyes</strong>
+              <span class="text-muted" style="font-size: 0.875rem;">Event Coordinator, TechSummit</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -183,5 +227,5 @@
 
   <script src="js/main.js"></script>
 </body>
-</html>
 
+</html>

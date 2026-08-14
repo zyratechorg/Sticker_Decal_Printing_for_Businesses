@@ -11,9 +11,9 @@ const HEADER_HTML = `
     <nav class="nav-links">
       <a href="index.html">Home</a>
       <a href="home-2.html">Home 2</a>
+      <a href="about.html">About</a>
       <a href="products.html">Products</a>
       <a href="portfolio.html">Portfolio</a>
-      <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
     
