@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticker & Label Products | ApexPrint</title>
+  <meta name="description"
+    content="Browse our complete range of commercial sticker and label products. Product labels, barcodes, window decals, and more.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .product-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xl);
+      align-items: center;
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-xl);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .product-row:nth-child(even) .product-image {
+      order: 2;
+    }
+
+    .product-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 768px) {
+      .product-row {
+        grid-template-columns: 1fr;
+      }
+
+      .product-row:nth-child(even) .product-image {
+        order: 0;
+      }
+    }
+
+    .product-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .spec-badge {
+      background: var(--color-surface-hover);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="page-hero fade-in"
+    style="background-image: url('https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&fit=crop&w=1600&q=80');">
+    <div class="container">
+      <h1>Sticker & Label Products</h1>
+      <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto;">
+        Precision manufactured products tailored for commercial applications.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding: calc(var(--spacing-xl) * 2) 0;">
+    <div class="container">
+
+      <!-- Product 1 -->
+      <div class="product-row fade-in">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/10507785/pexels-photo-10507785.jpeg" alt="Product Labels">
+        </div>
+        <div>
+          <h2>Product Labels</h2>
+          <p class="text-muted">High-fidelity labels designed for bottles, jars, cosmetics, and food packaging.
+            Waterproof and oil-resistant options ensure your branding stays pristine on the shelf and in use.</p>
+          <div class="product-specs">
+            <span class="spec-badge">Rolls or Sheets</span>
+            <span class="spec-badge">Waterproof Options</span>
+            <span class="spec-badge">Custom Shapes</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-row fade-in">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/12935049/pexels-photo-12935049.jpeg" alt="Barcode Labels">
+        </div>
+        <div>
+          <h2>Barcode & Inventory Labels</h2>
+          <p class="text-muted">Crisp, high-contrast printing for reliable scanning. Perfect for warehouses, retail
+            inventory, and logistics tracking.</p>
+          <div class="product-specs">
+            <span class="spec-badge">Thermal Transfer Compatible</span>
+            <span class="spec-badge">Variable Data</span>
+            <span class="spec-badge">High Contrast</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-row fade-in">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/7310207/pexels-photo-7310207.jpeg" alt="Packaging Stickers">
+        </div>
+        <div>
+          <h2>Packaging & Shipping Stickers</h2>
+          <p class="text-muted">Secure your packages with branded seals. Available with tamper-evident adhesives and
+            premium matte finishes for a luxury unboxing experience.</p>
+          <div class="product-specs">
+            <span class="spec-badge">Tamper Evident</span>
+            <span class="spec-badge">Strong Adhesive</span>
+            <span class="spec-badge">Eco-friendly Paper</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-row fade-in">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/5872186/pexels-photo-5872186.jpeg" alt="Die-Cut Stickers">
+        </div>
+        <div>
+          <h2>Die-Cut Promotional Stickers</h2>
+          <p class="text-muted">Custom shapes contour-cut exactly to your logo or design. Perfect for giveaways, swag
+            bags, and building brand awareness.</p>
+          <div class="product-specs">
+            <span class="spec-badge">Individually Cut</span>
+            <span class="spec-badge">Thick Vinyl</span>
+            <span class="spec-badge">UV Resistant</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-row fade-in">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/3990588/pexels-photo-3990588.jpeg" alt="Window Decals">
+        </div>
+        <div>
+          <h2>Window & Floor Decals</h2>
+          <p class="text-muted">Large format graphics for storefronts and retail spaces. Engineered with anti-slip
+            lamination for floors or front-facing adhesive for internal window mounting.</p>
+          <div class="product-specs">
+            <span class="spec-badge">Large Format</span>
+            <span class="spec-badge">Removable</span>
+            <span class="spec-badge">Anti-slip</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Request Quote</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

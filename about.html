@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | ApexPrint</title>
+  <meta name="description" content="Learn about ApexPrint. Our printing philosophy, technology, and why businesses trust us for commercial label production.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-hero {
+      background: linear-gradient(rgba(10, 17, 40, 0.8), rgba(10, 17, 40, 0.9)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: var(--spacing-xl) 0;
+    }
+    .about-hero h1 { color: white; }
+    .timeline { border-left: 2px solid var(--color-accent); padding-left: var(--spacing-lg); margin-left: var(--spacing-md); }
+    .timeline-item { position: relative; margin-bottom: var(--spacing-lg); }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: calc(var(--spacing-lg) * -1 - 9px);
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="about-hero fade-in">
+    <div class="container">
+      <h1>The Printers Behind the Brands</h1>
+      <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto;">
+        We don't just print stickers. We engineer physical branding solutions that stick, last, and elevate your products.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container hero-split">
+      <div class="fade-in">
+        <h2>Our Printing Philosophy</h2>
+        <p class="text-muted">
+          At ApexPrint, we believe that the final touch on your product should be flawless. A label is often the first physical interaction a customer has with your brand. It needs to convey quality, trust, and professionalism.
+        </p>
+        <p class="text-muted">
+          That's why we focus strictly on B2B commercial printing. We understand the tight deadlines of product launches, the stringent requirements of retail packaging, and the necessity of absolute color consistency across massive print runs.
+        </p>
+      </div>
+      <div class="fade-in">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Team discussing print samples">
+      </div>
+    </div>
+  </section>
+
+  <section class="section-surface">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">
+        <h2>Why Businesses Trust Us</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card fade-in">
+          <h3>Advanced Technology</h3>
+          <p class="text-muted">We utilize top-tier digital presses and laser die-cutting machines to ensure unmatched precision.</p>
+        </div>
+        <div class="card fade-in">
+          <h3>Materials Expertise</h3>
+          <p class="text-muted">Our materials engineers constantly test new adhesives and substrates for extreme conditions.</p>
+        </div>
+        <div class="card fade-in">
+          <h3>Quality Control</h3>
+          <p class="text-muted">Every roll undergoes automated optical inspection to catch minute printing defects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container hero-split">
+      <div class="fade-in">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Production Facility">
+      </div>
+      <div class="fade-in">
+        <h2>Production Workflow</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Pre-Press Review</h3>
+            <p class="text-muted">Our designers verify your artwork for bleed, resolution, and color modes.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Material Calibration</h3>
+            <p class="text-muted">Presses are calibrated specifically for your chosen substrate.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>High-Speed Printing</h3>
+            <p class="text-muted">Orders are run with continuous color monitoring.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Finishing & Converting</h3>
+            <p class="text-muted">Lamination, die-cutting, and rewinding onto custom cores.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-surface text-center">
+    <div class="container fade-in">
+      <h2>Experience the Apex Difference</h2>
+      <p class="text-muted" style="margin-bottom: 2rem;">Let's discuss how we can improve your packaging supply chain.</p>
+      <a href="contact.html" class="btn btn-primary">Request a Quote</a>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
