@@ -26,6 +26,17 @@
       border-radius: var(--radius-lg);
       padding: var(--spacing-xl) var(--spacing-lg);
       background-color: var(--color-surface);
+      transition: background-color 0.3s, border-color 0.3s;
+      /* Flex column so button always sits at the bottom */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Push the CTA button to the bottom of every card */
+    .pricing-card .btn {
+      margin-top: auto;
+      width: 100%;
     }
 
     .pricing-card h3 {
@@ -37,6 +48,33 @@
       font-weight: 800;
       margin: 1rem 0;
       color: var(--color-primary);
+      /* Grow to fill space so button is always pushed to bottom */
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* ── Dark mode fixes for pricing cards ── */
+    [data-theme="dark"] .pricing-card {
+      background-color: var(--color-surface);
+      border-color: var(--color-border);
+    }
+
+    /* Price text: primary is near-black in dark mode → use accent color */
+    [data-theme="dark"] .pricing-card .price {
+      color: var(--color-accent);
+    }
+
+    /* Heading: use the global light text color */
+    [data-theme="dark"] .pricing-card h3 {
+      color: var(--color-text);
+    }
+
+    /* Muted description text stays readable */
+    [data-theme="dark"] .pricing-card .text-muted {
+      color: var(--color-text-muted);
     }
   </style>
 </head>
@@ -121,9 +159,9 @@
   </section>
 
   <!-- Quality Showcase -->
-  <section class="section-surface">
+  <section class="section-surface quality-section">
     <div class="container hero-split">
-      <div class="fade-in">
+      <div class="quality-text fade-in">
         <h2>Uncompromising Quality</h2>
         <ul style="margin-bottom: 2rem;">
           <li style="margin-bottom: 1rem;">
@@ -140,7 +178,7 @@
           </li>
         </ul>
       </div>
-      <div class="fade-in">
+      <div class="quality-image fade-in">
         <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=800&q=80"
           alt="Print Quality Detail">
       </div>

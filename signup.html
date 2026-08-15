@@ -12,8 +12,42 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
+      padding: 5rem 1rem 2rem;
       background: linear-gradient(rgba(10, 17, 40, 0.7), rgba(10, 17, 40, 0.8)), url('https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=1600&q=80') center/cover;
-      padding: var(--spacing-lg) 0;
+    }
+    .auth-icons-bar {
+      position: fixed;
+      top: 1rem;
+      inset-inline-end: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      z-index: 100;
+    }
+    .auth-icon-btn {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .auth-icon-btn:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+      transform: scale(1.08);
+    }
+    .auth-rtl-btn {
+      border-radius: var(--radius-sm);
+      padding: 0 0.75rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      white-space: nowrap;
     }
     .auth-card {
       background: var(--color-bg);
@@ -23,6 +57,9 @@
       width: 100%;
       max-width: 550px;
       border: 1px solid var(--color-border);
+    }
+    @media (max-width: 480px) {
+      .auth-card { padding: 1.5rem 1.25rem; }
     }
     .auth-logo {
       display: flex;
@@ -51,6 +88,7 @@
       background: var(--color-surface);
       color: var(--color-text);
       font-family: inherit;
+      font-size: 1rem;
     }
     .form-control:focus {
       outline: none;
@@ -63,17 +101,36 @@
       font-size: 0.875rem;
       color: var(--color-text-muted);
     }
+    .social-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-color: var(--color-border);
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      background: var(--color-surface-hover);
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    [dir="rtl"] .toggle-password {
+      right: auto;
+      left: 0.75rem;
+    }
   </style>
 </head>
 <body data-hide-nav="true">
 
-  <div style="position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.5rem; z-index: 10;">
-    <button class="theme-toggle" aria-label="Toggle Theme" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: var(--color-text); cursor: pointer; transition: var(--transition);">
+  <div class="auth-icons-bar">
+    <button class="auth-icon-btn theme-toggle" aria-label="Toggle Theme">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
     </button>
-    <button class="rtl-toggle" aria-label="Toggle RTL" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 0 0.75rem; display: flex; align-items: center; justify-content: center; color: var(--color-text); cursor: pointer; font-weight: 600; transition: var(--transition);">
-      RTL
-    </button>
+    <button class="auth-icon-btn auth-rtl-btn rtl-toggle" aria-label="Toggle RTL">RTL</button>
   </div>
 
   <div class="auth-card fade-in">
@@ -144,7 +201,7 @@
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-      <button type="button" class="btn btn-outline" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--color-surface); color: var(--color-text); border-color: var(--color-border);">
+      <button type="button" class="btn btn-outline social-btn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
           <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
           <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -153,7 +210,7 @@
         </svg>
         Continue with Google
       </button>
-      <button type="button" class="btn btn-outline" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--color-surface); color: var(--color-text); border-color: var(--color-border);">
+      <button type="button" class="btn btn-outline social-btn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
           <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.19 2.24-.86 3.44-.88 1.5-.06 2.58.55 3.3 1.53-2.9 1.58-2.35 5.56.55 6.64-1.03 2.15-1.74 3.97-2.37 4.88zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.02 4.46-3.74 4.25z"/>
         </svg>

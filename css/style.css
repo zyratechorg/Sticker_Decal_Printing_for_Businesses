@@ -53,30 +53,42 @@ html {
   color: var(--color-text);
   background-color: var(--color-bg);
   transition: background-color var(--transition), color var(--transition);
+  /* clip = hides overflow WITHOUT creating scroll container, so position:sticky still works */
+  overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
+  /* Do NOT set overflow-x here — it breaks position:sticky on the header */
+  width: 100%;
 }
 
+
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
   line-height: 1.2;
   margin-bottom: var(--spacing-md);
   color: var(--color-primary);
 }
-[data-theme="dark"] h1, 
-[data-theme="dark"] h2, 
-[data-theme="dark"] h3, 
-[data-theme="dark"] h4, 
-[data-theme="dark"] h5, 
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
 [data-theme="dark"] h6 {
   color: var(--color-text);
 }
 
-h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-h2 { font-size: clamp(2rem, 4vw, 3rem); }
-h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+/* Typographic weight scale:
+   h1/h2 — 550 (display, impactful but not heavy)
+   h3–h6 — 500 (subheadings, clean medium)
+   p      — 400 (comfortable reading weight) */
+h1, h2 { font-weight: 550; }
+h3, h4, h5, h6 { font-weight: 500; }
+p { font-weight: 400; margin-bottom: var(--spacing-md); }
+
+/* Fluid type scale — minimum sized for 360px viewports */
+h1 { font-size: clamp(1.75rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.5rem, 5vw, 3rem); }
+h3 { font-size: clamp(1.125rem, 4vw, 2rem); }
 
 p { margin-bottom: var(--spacing-md); }
 a { color: var(--color-accent); text-decoration: none; transition: color var(--transition); }
@@ -92,11 +104,35 @@ img { max-width: 100%; height: auto; display: block; border-radius: var(--radius
   padding: 0 var(--spacing-lg);
 }
 
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.875rem;
+  }
+}
+
+/* Prevent grid/flex children from overflowing */
+.grid > *, .grid-2 > *, .grid-3 > *, .grid-4 > * {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Contain images and media */
+img, video, svg:not(.brand svg):not(.mobile-toggle svg):not(.theme-toggle svg) {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Typography Utilities */
 .text-center { text-align: center; }
 .text-muted { color: var(--color-text-muted); }
 .text-primary { color: var(--color-primary); }
-.font-bold { font-weight: bold; }
+.font-bold { font-weight: 550; } /* bold utility capped below 600 */
 
 /* Buttons */
 .btn {
@@ -136,11 +172,33 @@ img { max-width: 100%; height: auto; display: block; border-radius: var(--radius
 .btn-outline:hover {
   background-color: var(--color-primary);
   color: var(--color-bg);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Dark mode: primary & bg are both near-black → use accent instead */
+[data-theme="dark"] .btn-outline:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
 }
 
 /* Sections */
 section {
   padding: var(--spacing-xl) 0;
+}
+@media (max-width: 768px) {
+  section {
+    padding: 2.5rem 0;
+  }
+}
+@media (max-width: 480px) {
+  section {
+    padding: 2rem 0;
+  }
+  .card {
+    padding: 1.25rem;
+  }
 }
 .section-light { background-color: var(--color-bg); }
 .section-surface { background-color: var(--color-surface); }
@@ -150,9 +208,10 @@ section {
   display: grid;
   gap: var(--spacing-lg);
 }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+/* Safe minmax values — never forces a column wider than viewport */
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
 
 /* Cards */
 .card {
@@ -213,6 +272,8 @@ section {
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
   transition: background-color var(--transition);
+  /* Needed as positioning parent for dropdown + prevent horizontal clip */
+  overflow: visible;
 }
 .header-container {
   display: flex;
@@ -222,7 +283,7 @@ section {
 }
 .brand {
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600; /* logo — distinctive but not overpowering */
   color: var(--color-primary);
   text-decoration: none;
   display: flex;
@@ -257,19 +318,44 @@ section {
   display: flex;
   gap: var(--spacing-sm);
   align-items: center;
+  height: 38px; /* uniform row height */
+}
+
+/* All header action items share the same fixed height */
+.header-actions > *,
+.header-actions .btn {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .theme-toggle, .rtl-toggle, .mobile-toggle {
   background: none;
-  border: none;
+  border: 2px solid transparent;
   cursor: pointer;
-  padding: 0.5rem;
   color: var(--color-text);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-full);
   transition: all var(--transition);
+  /* Both icon buttons are identical squares */
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* RTL gets the same outlined pill style but keeps square size */
+.rtl-toggle {
+  border-color: var(--color-border);
+}
+[data-theme="dark"] .rtl-toggle {
+  border-color: var(--color-border);
 }
 
 .theme-toggle:hover, .rtl-toggle:hover, .mobile-toggle:hover {
@@ -282,7 +368,14 @@ section {
 
 @media (max-width: 1024px) {
   .nav-links { display: none; }
-  .mobile-toggle { display: block; }
+  .mobile-toggle { display: flex !important; }
+  .desktop-only-action { display: none !important; }
+
+  /* Ensure header never overflows viewport on mobile */
+  .header-container {
+    overflow: visible;
+    padding: 0 1rem;
+  }
   
   .nav-links.active {
     display: flex;
@@ -295,7 +388,67 @@ section {
     padding: var(--spacing-lg);
     box-shadow: var(--shadow-md);
     border-bottom: 1px solid var(--color-border);
+    z-index: 99;
+    gap: 0.25rem;
   }
+
+  .nav-links a {
+    padding: 0.6rem 0.5rem;
+    border-radius: var(--radius-sm);
+    width: 100%;
+  }
+
+  /* Mobile actions section */
+  .nav-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .nav-mobile-actions .theme-toggle,
+  .nav-mobile-actions .rtl-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+    justify-content: flex-start;
+  }
+
+  .nav-mobile-actions .theme-toggle:hover,
+  .nav-mobile-actions .rtl-toggle:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-accent);
+  }
+
+  .nav-mobile-actions .nav-signup-btn {
+    margin-top: 0.25rem;
+  }
+
+  /* Hamburger → X animation */
+  .mobile-toggle svg {
+    transition: transform 0.3s ease;
+  }
+  .mobile-toggle.is-open svg {
+    transform: rotate(90deg);
+  }
+}
+
+/* Hide nav-mobile-actions on desktop */
+@media (min-width: 1025px) {
+  .nav-mobile-actions { display: none; }
 }
 
 /* Footer */
@@ -333,6 +486,11 @@ section {
   .footer-grid { grid-template-columns: 1fr; }
 }
 
+/* Tablet: collapse footer to 2 cols to avoid overflow */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
 /* Hero Section */
 .hero {
   min-height: 80vh;
@@ -349,8 +507,111 @@ section {
   align-items: center;
 }
 @media (max-width: 768px) {
-  .hero-split { grid-template-columns: 1fr; text-align: center; }
-  .hero-content { margin: 0 auto; }
+  .hero-split {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--spacing-lg);
+  }
+  .hero-content { margin: 0 auto; max-width: 100%; }
+  .hero-content > div[style] {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Bulk section: content first, then image */
+  .bulk-section .hero-split {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-lg);
+  }
+  .bulk-section .hero-content {
+    order: 1;
+    width: 100%;
+  }
+  .bulk-section .hero-image {
+    order: 2;
+    width: 100%;
+  }
+  .bulk-section ul {
+    display: inline-block;
+    text-align: left;
+  }
+  .bulk-section .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Tablet: bulk section 1 column, content above image */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .bulk-section .hero-split {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--spacing-lg);
+  }
+  .bulk-section .hero-content {
+    order: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .bulk-section .hero-image {
+    order: 2;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .bulk-section ul {
+    display: inline-block;
+    text-align: left;
+  }
+}
+
+/* ── Quality Section (Uncompromising Quality) mobile/tablet ─────────────── */
+@media (max-width: 1024px) {
+  .quality-section .hero-split {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--spacing-lg);
+  }
+  .quality-text {
+    order: 1;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .quality-image {
+    order: 2;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .quality-section ul {
+    display: inline-block;
+    text-align: left;
+  }
+  .quality-section li {
+    text-align: left;
+  }
+}
+
+
+/* ── Global mobile overflow lock ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  section,
+  .container,
+  .hero,
+  .hero-split,
+  .card,
+  .grid {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Flex rows used as inline styles across pages */
+  [style*="display: flex"] {
+    flex-wrap: wrap;
+  }
 }
 
 /* Page Hero for internal pages */
@@ -422,4 +683,77 @@ section {
 }
 [data-theme="dark"] .back-to-top:hover {
   background-color: var(--color-accent);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   360 / 400px — small phone safety net
+   Fixes every remaining layout issue at very small viewports
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 400px) {
+
+  /* Header stays compact */
+  .header-container {
+    padding: 0 0.75rem;
+    height: 64px;
+  }
+  .brand { font-size: 1.2rem; }
+
+  /* Nav dropdown starts below the shorter header */
+  .nav-links.active {
+    top: 64px;
+    padding: 1rem;
+  }
+
+  /* Hero — no giant min-height on tiny phones */
+  .hero {
+    min-height: auto;
+    padding: 1.5rem 0;
+  }
+
+  /* Tighter hero-split gap */
+  .hero-split {
+    gap: 1.25rem;
+  }
+
+  /* Buttons: stack and fill width */
+  .btn {
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 0.65rem 1rem;
+  }
+
+  /* Image cards: shorter on tiny screens */
+  .image-card img {
+    height: 200px;
+  }
+
+  /* Footer: fully single-column, wrapping bottom row */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  /* Back-to-top: pull it in from the edge */
+  .back-to-top {
+    bottom: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  /* Pricing / step cards */
+  .pricing-card,
+  .step-card {
+    padding: 1.25rem 1rem;
+  }
+
+  /* Page hero padding on tiny screens */
+  .page-hero {
+    padding: 3rem 0;
+  }
 }

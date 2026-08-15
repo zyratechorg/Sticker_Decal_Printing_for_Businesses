@@ -7,22 +7,31 @@
   <title>Premium Stickers & Decals | ApexPrint</title>
   <meta name="description" content="High-quality B2B sticker and decal printing for your business. Fast turnaround, custom sizes, and bulk pricing.">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── Hero padding boost at ~1204px (between tablet and full desktop) ── */
+    @media (min-width: 1025px) and (max-width: 1280px) {
+      .hero.hero-split {
+        padding-left: 5rem;
+        padding-right: 5rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
   <!-- Hero Section -->
   <section class="section-light">
-    <div class="container hero hero-split">
-      <div class="hero-content fade-in">
+    <div class="container hero hero-split" style="text-align: center;">
+      <div class="hero-content fade-in" style="margin: 0 auto;">
         <h1>Premium Stickers & Decals That Make Your Brand Stand Out.</h1>
         <p style="font-size: 1.25rem; color: var(--color-text-muted); margin-bottom: 2rem;">
           Commercial-grade printing designed for businesses. Bulk orders, waterproof materials, fast production, and absolute consistency on every run.
         </p>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
           <a href="contact.html" class="btn btn-primary">Request a Quote</a>
           <a href="products.html" class="btn btn-outline">Explore Products</a>
         </div>
-        <div style="display: flex; gap: 1rem; margin-top: 2rem; color: var(--color-text-muted); font-weight: 500;">
+        <div style="display: flex; gap: 1rem; margin-top: 2rem; color: var(--color-text-muted); font-weight: 500; justify-content: center; flex-wrap: wrap;">
           <span>✓ Custom Sizes</span>
           <span>✓ Waterproof Options</span>
           <span>✓ Bulk Pricing</span>
@@ -145,7 +154,7 @@
   </section>
 
   <!-- Bulk Printing Section -->
-  <section class="section-light">
+  <section class="section-light bulk-section">
     <div class="container hero-split">
       <div class="hero-image fade-in">
         <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=800&q=80" alt="Bulk production line">

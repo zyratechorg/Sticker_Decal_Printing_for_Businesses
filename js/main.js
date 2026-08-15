@@ -15,14 +15,27 @@ const HEADER_HTML = `
       <a href="products.html">Products</a>
       <a href="portfolio.html">Portfolio</a>
       <a href="contact.html">Contact</a>
+
+      <!-- Mobile-only action row inside hamburger menu -->
+      <div class="nav-mobile-actions">
+        <button class="theme-toggle nav-theme-toggle" aria-label="Toggle Theme">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span>Toggle Theme</span>
+        </button>
+        <button class="rtl-toggle nav-rtl-toggle" aria-label="Toggle RTL">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 21 7 17 3"/><line x1="21" y1="7" x2="9" y2="7"/><polyline points="7 21 3 17 7 13"/><line x1="15" y1="17" x2="3" y2="17"/></svg>
+          <span>RTL</span>
+        </button>
+        <a href="signup.html" class="btn btn-primary nav-signup-btn" style="padding: 0.65rem 1.25rem; width: 100%; justify-content: center;">Sign Up</a>
+      </div>
     </nav>
     
     <div class="header-actions">
-      <button class="theme-toggle" aria-label="Toggle Theme">
+      <button class="theme-toggle desktop-only-action" aria-label="Toggle Theme">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
       </button>
-      <button class="rtl-toggle" aria-label="Toggle RTL">RTL</button>
-      <a href="signup.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
+      <button class="rtl-toggle desktop-only-action" aria-label="Toggle RTL">RTL</button>
+      <a href="signup.html" class="btn btn-primary desktop-only-action" style="padding: 0.5rem 1rem;">Sign Up</a>
       
       <button class="mobile-toggle" aria-label="Menu">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -148,7 +161,38 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelector('.nav-links');
   if (mobileToggle && navLinks) {
     mobileToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
+      const isOpen = navLinks.classList.toggle('active');
+      // Animate hamburger to X
+      mobileToggle.classList.toggle('is-open', isOpen);
+    });
+    // Close menu when a nav link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        mobileToggle.classList.remove('is-open');
+      });
+    });
+  }
+
+  // Sync nav-mobile-actions theme toggle with desktop theme toggle
+  const navThemeToggle = document.querySelector('.nav-theme-toggle');
+  if (navThemeToggle) {
+    navThemeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('apex-theme', newTheme);
+    });
+  }
+
+  // Sync nav-mobile-actions RTL toggle with desktop RTL toggle
+  const navRtlToggle = document.querySelector('.nav-rtl-toggle');
+  if (navRtlToggle) {
+    navRtlToggle.addEventListener('click', () => {
+      const currentDir = document.documentElement.getAttribute('dir');
+      const newDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
+      document.documentElement.setAttribute('dir', newDir);
+      localStorage.setItem('apex-dir', newDir);
     });
   }
 

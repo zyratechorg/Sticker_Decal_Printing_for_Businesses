@@ -14,16 +14,28 @@
       gap: var(--spacing-xl);
     }
     @media (max-width: 992px) {
-      .contact-grid { grid-template-columns: 1fr; }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+      }
+      /* Show form first on mobile, info card below */
+      .contact-info-card { order: 2; }
+      .quote-form        { order: 1; }
     }
-    
+
     .contact-info-card {
       background: var(--color-primary);
       color: white;
       padding: var(--spacing-xl);
       border-radius: var(--radius-lg);
-      height: 100%;
     }
+    @media (max-width: 768px) {
+      .contact-info-card { padding: var(--spacing-lg); }
+    }
+    @media (max-width: 480px) {
+      .contact-info-card { padding: 1.25rem; }
+    }
+
     .contact-info-card h2, .contact-info-card h3 { color: white; }
     .contact-detail {
       display: flex;
@@ -31,8 +43,8 @@
       margin-bottom: 1.5rem;
       align-items: flex-start;
     }
-    .contact-icon { color: var(--color-accent); }
-    
+    .contact-icon { color: var(--color-accent); flex-shrink: 0; }
+
     .quote-form {
       background: var(--color-bg);
       padding: var(--spacing-xl);
@@ -40,6 +52,13 @@
       border: 1px solid var(--color-border);
       box-shadow: var(--shadow-md);
     }
+    @media (max-width: 768px) {
+      .quote-form { padding: var(--spacing-lg); }
+    }
+    @media (max-width: 480px) {
+      .quote-form { padding: 1.25rem; }
+    }
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -65,6 +84,10 @@
       color: var(--color-text);
       font-family: inherit;
       transition: var(--transition);
+      font-size: 1rem;
+    }
+    @media (max-width: 480px) {
+      .form-control { padding: 0.7rem; font-size: 0.95rem; }
     }
     .form-control:focus {
       outline: none;
@@ -83,6 +106,24 @@
     .file-upload-wrapper:hover {
       border-color: var(--color-accent);
     }
+
+    /* Contact section padding */
+    .contact-section {
+      padding: calc(var(--spacing-xl) * 2) 0;
+    }
+    @media (max-width: 768px) {
+      .contact-section { padding: var(--spacing-xl) 0; }
+    }
+    @media (max-width: 480px) {
+      .contact-section { padding: 2rem 0; }
+    }
+
+    /* Social icons row */
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -96,7 +137,7 @@
     </div>
   </section>
 
-  <section style="padding: calc(var(--spacing-xl) * 2) 0;">
+  <section class="contact-section">
     <div class="container fade-in" style="position: relative; z-index: 2;">
       <div class="contact-grid">
         
@@ -139,7 +180,7 @@
           
           <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 2rem 0;"></div>
           <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">Connect With Us</h3>
-          <div style="display: flex; gap: 1rem;">
+          <div class="social-row">
             <!-- LinkedIn -->
             <a href="#" aria-label="LinkedIn" style="color: white; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); transition: var(--transition);" onmouseover="this.style.background='var(--color-accent)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
@@ -240,7 +281,6 @@
         </div>
 
       </div>
-    </div>
     </div>
   </section>
 
