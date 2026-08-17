@@ -127,34 +127,64 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.insertAdjacentHTML('beforeend', FOOTER_HTML);
   }
 
-  // Theme Toggle Logic
-  const themeToggle = document.querySelector('.theme-toggle');
-  if (themeToggle) {
-    // Check saved theme
-    const savedTheme = localStorage.getItem('apex-theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
+  // Theme Toggle Helper
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('apex-theme', theme);
     
-    themeToggle.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('apex-theme', newTheme);
+    const moonSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    const sunSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun-icon"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    
+    document.querySelectorAll('.theme-toggle').forEach(toggle => {
+      const span = toggle.querySelector('span');
+      if (span) {
+        toggle.innerHTML = `${theme === 'dark' ? sunSVG : moonSVG} <span>Toggle Theme</span>`;
+      } else {
+        toggle.innerHTML = theme === 'dark' ? sunSVG : moonSVG;
+      }
     });
   }
 
-  // RTL Toggle Logic
-  const rtlToggle = document.querySelector('.rtl-toggle');
-  if (rtlToggle) {
-    const savedDir = localStorage.getItem('apex-dir') || 'ltr';
-    document.documentElement.setAttribute('dir', savedDir);
+  // RTL Toggle Helper
+  function setDirection(dir) {
+    document.documentElement.setAttribute('dir', dir);
+    localStorage.setItem('apex-dir', dir);
     
-    rtlToggle.addEventListener('click', () => {
-      const currentDir = document.documentElement.getAttribute('dir');
-      const newDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
-      document.documentElement.setAttribute('dir', newDir);
-      localStorage.setItem('apex-dir', newDir);
+    const rtlSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rtl-icon"><polyline points="17 11 21 7 17 3"/><line x1="21" y1="7" x2="9" y2="7"/><polyline points="7 21 3 17 7 13"/><line x1="15" y1="17" x2="3" y2="17"/></svg>`;
+    
+    document.querySelectorAll('.rtl-toggle').forEach(toggle => {
+      const span = toggle.querySelector('span');
+      if (span) {
+        toggle.innerHTML = `${rtlSVG} <span>RTL</span>`;
+      } else {
+        toggle.innerHTML = rtlSVG;
+      }
     });
   }
+
+  // Check saved states on load
+  const savedTheme = localStorage.getItem('apex-theme') || 'light';
+  setTheme(savedTheme);
+
+  const savedDir = localStorage.getItem('apex-dir') || 'ltr';
+  setDirection(savedDir);
+
+  // Setup click event delegation for theme and RTL toggle actions
+  document.addEventListener('click', (e) => {
+    const themeToggle = e.target.closest('.theme-toggle');
+    if (themeToggle) {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      setTheme(newTheme);
+    }
+
+    const rtlToggle = e.target.closest('.rtl-toggle');
+    if (rtlToggle) {
+      const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+      const newDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
+      setDirection(newDir);
+    }
+  });
 
   // Mobile Nav Toggle
   const mobileToggle = document.querySelector('.mobile-toggle');
@@ -162,37 +192,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (mobileToggle && navLinks) {
     mobileToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('active');
-      // Animate hamburger to X
       mobileToggle.classList.toggle('is-open', isOpen);
     });
-    // Close menu when a nav link is clicked
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('active');
         mobileToggle.classList.remove('is-open');
       });
-    });
-  }
-
-  // Sync nav-mobile-actions theme toggle with desktop theme toggle
-  const navThemeToggle = document.querySelector('.nav-theme-toggle');
-  if (navThemeToggle) {
-    navThemeToggle.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('apex-theme', newTheme);
-    });
-  }
-
-  // Sync nav-mobile-actions RTL toggle with desktop RTL toggle
-  const navRtlToggle = document.querySelector('.nav-rtl-toggle');
-  if (navRtlToggle) {
-    navRtlToggle.addEventListener('click', () => {
-      const currentDir = document.documentElement.getAttribute('dir');
-      const newDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
-      document.documentElement.setAttribute('dir', newDir);
-      localStorage.setItem('apex-dir', newDir);
     });
   }
 

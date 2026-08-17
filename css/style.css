@@ -757,3 +757,48 @@ section {
     padding: 3rem 0;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   RTL Global Styling Overrides
+   ═══════════════════════════════════════════════════════════ */
+[dir="rtl"] .back-to-top {
+  right: auto;
+  left: 2rem;
+}
+@media (max-width: 400px) {
+  [dir="rtl"] .back-to-top {
+    right: auto;
+    left: 1rem;
+  }
+}
+
+[dir="rtl"] .step-card {
+  border-left: none !important;
+  border-right: 4px solid var(--color-accent) !important;
+  padding-left: 0 !important;
+  padding-right: var(--spacing-md) !important;
+}
+
+[dir="rtl"] .timeline {
+  border-left: none !important;
+  border-right: 2px solid var(--color-accent) !important;
+  padding-left: 0 !important;
+  padding-right: var(--spacing-lg) !important;
+  margin-left: 0 !important;
+  margin-right: var(--spacing-md) !important;
+}
+
+[dir="rtl"] .timeline-item::before {
+  left: auto !important;
+  right: calc(var(--spacing-lg) * -1 - 9px) !important;
+}
+
+[dir="rtl"] .toggle-password {
+  right: auto !important;
+  left: 0.75rem !important;
+}
+
+[dir="rtl"] input[type="password"] {
+  padding-right: var(--spacing-md) !important;
+  padding-left: 2.5rem !important;
+}
