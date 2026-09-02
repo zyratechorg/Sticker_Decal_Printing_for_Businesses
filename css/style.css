@@ -241,6 +241,31 @@ section {
   box-shadow: var(--shadow-lg);
 }
 
+/* Horizontal Cards (Stacks on mobile) */
+.card-row {
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--spacing-lg);
+}
+.card-row img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+}
+@media (max-width: 600px) {
+  .card-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .card-row img {
+    margin-bottom: var(--spacing-md);
+  }
+}
+
 /* Image Card with Overlay */
 .image-card {
   position: relative;
@@ -278,6 +303,7 @@ section {
 
 /* Header */
 .global-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 100;
