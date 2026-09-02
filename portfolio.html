@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio & Our Work | ApexPrint</title>
-  <meta name="description" content="View our portfolio of commercial sticker printing. Quality labels for cosmetics, beverages, and retail packaging.">
+  <meta name="description"
+    content="View our portfolio of commercial sticker printing. Quality labels for cosmetics, beverages, and retail packaging.">
   <link rel="stylesheet" href="css/style.css">
   <style>
+    /* ... existing filter bar and masonry styles ... */
     .filter-bar {
       display: flex;
       justify-content: center;
@@ -15,6 +18,7 @@
       flex-wrap: wrap;
       margin-bottom: var(--spacing-xl);
     }
+
     .filter-btn {
       padding: 0.5rem 1rem;
       border: 1px solid var(--color-border);
@@ -25,24 +29,32 @@
       font-weight: 500;
       transition: var(--transition);
     }
-    .filter-btn.active, .filter-btn:hover {
+
+    .filter-btn.active,
+    .filter-btn:hover {
       background: var(--color-primary);
       color: white;
       border-color: var(--color-primary);
     }
-    
+
     .masonry-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: var(--spacing-lg);
     }
+
     @media (max-width: 1024px) {
-      .masonry-grid { grid-template-columns: repeat(2, 1fr); }
+      .masonry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
+
     @media (max-width: 640px) {
-      .masonry-grid { grid-template-columns: 1fr; }
+      .masonry-grid {
+        grid-template-columns: 1fr;
+      }
     }
-    
+
     .masonry-item {
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -51,6 +63,7 @@
       cursor: pointer;
       aspect-ratio: 4 / 3;
     }
+
     .masonry-img {
       width: 100%;
       height: 100%;
@@ -58,9 +71,11 @@
       display: block;
       transition: transform 0.5s ease;
     }
+
     .masonry-item:hover .masonry-img {
       transform: scale(1.05);
     }
+
     .masonry-overlay {
       position: absolute;
       inset: 0;
@@ -75,91 +90,252 @@
       padding: var(--spacing-md);
       color: white;
     }
+
     .masonry-item:hover .masonry-overlay {
       opacity: 1;
     }
+
     .masonry-title {
       font-size: 1.25rem;
       font-weight: 700;
       margin-bottom: 0.25rem;
     }
+
     .masonry-meta {
       font-size: 0.875rem;
       color: #9CA3AF;
     }
+
+    /* Featured Case Studies */
+    .case-study {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xl);
+      align-items: center;
+      margin-bottom: var(--spacing-xl);
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+
+    .case-study:nth-child(even) .case-study-content {
+      order: 1;
+    }
+
+    .case-study:nth-child(even) .case-study-image {
+      order: 2;
+    }
+
+    .case-study-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+    }
+
+    .case-study-content {
+      padding: var(--spacing-xl);
+    }
+
+    @media (max-width: 768px) {
+      .case-study {
+        grid-template-columns: 1fr;
+      }
+
+      .case-study:nth-child(even) .case-study-content {
+        order: 2;
+      }
+
+      .case-study:nth-child(even) .case-study-image {
+        order: 1;
+      }
+
+      .case-study-content {
+        padding: var(--spacing-lg);
+      }
+    }
   </style>
 </head>
+
 <body>
 
-  <section class="page-hero fade-in" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80');">
+  <!-- Hero Section -->
+  <section class="page-hero fade-in"
+    style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80');">
     <div class="container text-center">
       <h1>Our Work</h1>
       <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto var(--spacing-lg);">
-        A curated showcase of precision labels and decals produced for our B2B partners.
+        A curated showcase of precision labels and decals produced for our B2B partners across various industries.
       </p>
-      
-      <div class="filter-bar" style="margin-bottom: 0;">
+    </div>
+  </section>
+
+  <!-- Featured Case Studies -->
+  <section class="section-light">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">
+        <h2>Featured Projects</h2>
+        <p class="text-muted">Deep dives into how we solve complex printing challenges.</p>
+      </div>
+
+      <div class="case-study fade-in">
+        <div class="case-study-image">
+          <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=800&q=80"
+            alt="Brewery Labels">
+        </div>
+        <div class="case-study-content">
+          <h3>Midnight Brewery: Moisture-Resistant Canning Labels</h3>
+          <p class="text-muted" style="margin-bottom: 1.5rem;">The challenge: Midnight Brewery needed a metallic foil
+            label that could withstand the condensation and freezing temperatures of commercial refrigeration without
+            peeling or losing its shine.</p>
+          <ul style="margin-bottom: 1.5rem; color: var(--color-text-muted);">
+            <li><strong>Material:</strong> Metallic Foil with Waterproof BOPP Base</li>
+            <li><strong>Finish:</strong> High-Gloss Varnish</li>
+            <li><strong>Volume:</strong> 150,000 units per month</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline">Start a Similar Project</a>
+        </div>
+      </div>
+
+      <div class="case-study fade-in">
+        <div class="case-study-image">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80"
+            alt="Cosmetic Jars">
+        </div>
+        <div class="case-study-content">
+          <h3>Aura Cosmetics: The 'No-Label' Look</h3>
+          <p class="text-muted" style="margin-bottom: 1.5rem;">Aura required a seamless aesthetic for their new glass
+            serum bottles. Our solution used an ultra-clear substrate with precise white ink underprinting to make the
+            colors pop against the glass.</p>
+          <ul style="margin-bottom: 1.5rem; color: var(--color-text-muted);">
+            <li><strong>Material:</strong> Ultra-Clear BOPP</li>
+            <li><strong>Finish:</strong> Soft-Touch Matte</li>
+            <li><strong>Special:</strong> White Ink Underlay</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline">Start a Similar Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expanded Gallery -->
+  <section class="section-surface" style="padding-top: var(--spacing-xl); padding-bottom: calc(var(--spacing-xl) * 2);">
+    <div class="container fade-in">
+      <div class="text-center" style="margin-bottom: var(--spacing-lg);">
+        <h2>Full Gallery</h2>
+      </div>
+      <div class="filter-bar">
         <button class="filter-btn active">All</button>
         <button class="filter-btn">Product Labels</button>
         <button class="filter-btn">Packaging</button>
         <button class="filter-btn">Die-Cut</button>
         <button class="filter-btn">Window Decals</button>
       </div>
-    </div>
-  </section>
 
-  <section style="padding: calc(var(--spacing-xl) * 2) 0;">
-    <div class="container fade-in">
       <div class="masonry-grid">
-        
         <div class="masonry-item">
-          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80" alt="Cosmetic Jars" class="masonry-img">
+          <img src="https://images.pexels.com/photos/29709955/pexels-photo-29709955.jpeg" alt="Cosmetic Jars"
+            class="masonry-img">
           <div class="masonry-overlay">
             <div class="masonry-title">Aura Cosmetics Line</div>
             <div class="masonry-meta">Waterproof BOPP, Matte Finish</div>
           </div>
         </div>
-
         <div class="masonry-item">
-          <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=600&q=80" alt="Craft Beer Cans" class="masonry-img">
+          <img src="https://images.pexels.com/photos/5532849/pexels-photo-5532849.jpeg" alt="Craft Beer Cans"
+            class="masonry-img">
           <div class="masonry-overlay">
             <div class="masonry-title">Midnight Brewery Cans</div>
             <div class="masonry-meta">Metallic Foil, Gloss Varnish</div>
           </div>
         </div>
-
         <div class="masonry-item">
-          <img src="https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&fit=crop&w=600&q=80" alt="Die-cut stickers" class="masonry-img">
+          <img src="https://images.pexels.com/photos/36522026/pexels-photo-36522026.jpeg" alt="Die-cut stickers"
+            class="masonry-img">
           <div class="masonry-overlay">
             <div class="masonry-title">Tech Expo Swag</div>
             <div class="masonry-meta">Die-Cut Thick Vinyl, UV Coating</div>
           </div>
         </div>
-
         <div class="masonry-item">
-          <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=600&q=80" alt="Coffee Packaging" class="masonry-img">
+          <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=600&q=80"
+            alt="Coffee Packaging" class="masonry-img">
           <div class="masonry-overlay">
             <div class="masonry-title">Roaster Co. Bags</div>
             <div class="masonry-meta">Textured Estate Paper, Permanent Adhesive</div>
           </div>
         </div>
-
         <div class="masonry-item">
-          <img src="images/window_decals.jpg" alt="Window Decals" class="masonry-img">
+          <img src="https://images.pexels.com/photos/33836894/pexels-photo-33836894.jpeg" alt="Laptop Stickers"
+            class="masonry-img">
           <div class="masonry-overlay">
-            <div class="masonry-title">Retail Storefront Promotion</div>
-            <div class="masonry-meta">Large Format Perforated Vinyl</div>
+            <div class="masonry-title">Developer Conference Stickers</div>
+            <div class="masonry-meta">Kiss-Cut Vinyl, Matte Laminate</div>
           </div>
         </div>
-
         <div class="masonry-item">
-          <img src="images/honey_jar_labels.jpg" alt="Honey Jars" class="masonry-img">
+          <img src="https://images.pexels.com/photos/5865148/pexels-photo-5865148.jpeg" alt="Candle Jars"
+            class="masonry-img">
           <div class="masonry-overlay">
-            <div class="masonry-title">Local Honey Jars</div>
-            <div class="masonry-meta">Clear BOPP, White Ink Underlay</div>
+            <div class="masonry-title">Artisan Candle Labels</div>
+            <div class="masonry-meta">Textured Paper, Gold Foil Stamping</div>
           </div>
         </div>
+        <div class="masonry-item">
+          <img src="https://images.pexels.com/photos/29671882/pexels-photo-29671882.jpeg" alt="Box Decals"
+            class="masonry-img">
+          <div class="masonry-overlay">
+            <div class="masonry-title">Subscription Box Branding</div>
+            <div class="masonry-meta">Full Color Roll Labels</div>
+          </div>
+        </div>
+        <div class="masonry-item">
+          <img src="https://images.pexels.com/photos/8671339/pexels-photo-8671339.jpeg" alt="Warning Labels"
+            class="masonry-img">
+          <div class="masonry-overlay">
+            <div class="masonry-title">Industrial Equipment Decals</div>
+            <div class="masonry-meta">Heavy Duty Lexan, 3M Adhesive</div>
+          </div>
+        </div>
+        <div class="masonry-item">
+          <img src="https://images.pexels.com/photos/29255743/pexels-photo-29255743.jpeg" alt="Event Badges"
+            class="masonry-img">
+          <div class="masonry-overlay">
+            <div class="masonry-title">VIP Event Passes</div>
+            <div class="masonry-meta">Holographic Vinyl, Variable Data</div>
+          </div>
+        </div>
+      </div>
 
+      <div class="text-center" style="margin-top: var(--spacing-lg);">
+        <button class="btn btn-outline">Load More Projects</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries / Trust -->
+  <section class="section-light">
+    <div class="container text-center fade-in">
+      <h2 style="margin-bottom: var(--spacing-md);">Trusted Across Industries</h2>
+      <p class="text-muted"
+        style="margin-bottom: var(--spacing-xl); max-width: 600px; margin-left: auto; margin-right: auto;">We provide
+        specialized printing solutions that meet the strict compliance and durability requirements of various sectors.
+      </p>
+
+      <div class="grid grid-4" style="gap: var(--spacing-md);">
+        <div class="card" style="padding: var(--spacing-md); text-align: center;">
+          <h4 style="margin: 0; color: var(--color-text);">Food & Beverage</h4>
+        </div>
+        <div class="card" style="padding: var(--spacing-md); text-align: center;">
+          <h4 style="margin: 0; color: var(--color-text);">Health & Beauty</h4>
+        </div>
+        <div class="card" style="padding: var(--spacing-md); text-align: center;">
+          <h4 style="margin: 0; color: var(--color-text);">Retail & E-commerce</h4>
+        </div>
+        <div class="card" style="padding: var(--spacing-md); text-align: center;">
+          <h4 style="margin: 0; color: var(--color-text);">Industrial & Tech</h4>
+        </div>
       </div>
     </div>
   </section>
@@ -174,5 +350,5 @@
 
   <script src="js/main.js"></script>
 </body>
-</html>
 
+</html>

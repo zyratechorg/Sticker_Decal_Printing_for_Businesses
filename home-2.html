@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -19,251 +18,190 @@
       border-left: 4px solid var(--color-accent);
       padding-left: var(--spacing-md);
     }
-
-    .pricing-card {
-      text-align: center;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--spacing-xl) var(--spacing-lg);
-      background-color: var(--color-surface);
-      transition: background-color 0.3s, border-color 0.3s;
-      /* Flex column so button always sits at the bottom */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* Push the CTA button to the bottom of every card */
-    .pricing-card .btn {
-      margin-top: auto;
-      width: 100%;
-    }
-
-    .pricing-card h3 {
-      font-size: 1.5rem;
-    }
-
-    .pricing-card .price {
-      font-size: 2rem;
-      font-weight: 800;
-      margin: 1rem 0;
-      color: var(--color-primary);
-      /* Grow to fill space so button is always pushed to bottom */
-      flex-grow: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
-
-    /* ── Dark mode fixes for pricing cards ── */
-    [data-theme="dark"] .pricing-card {
-      background-color: var(--color-surface);
-      border-color: var(--color-border);
-    }
-
-    /* Price text: primary is near-black in dark mode → use accent color */
-    [data-theme="dark"] .pricing-card .price {
-      color: var(--color-accent);
-    }
-
-    /* Heading: use the global light text color */
-    [data-theme="dark"] .pricing-card h3 {
-      color: var(--color-text);
-    }
-
-    /* Muted description text stays readable */
-    [data-theme="dark"] .pricing-card .text-muted {
-      color: var(--color-text-muted);
-    }
   </style>
 </head>
-
 <body>
 
-  <!-- Centered Hero -->
-  <section class="page-hero fade-in"
-    style="background-image: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&q=80'); padding: calc(var(--spacing-xl) * 4) 0;">
+  <!-- Hero Section -->
+  <section class="page-hero fade-in" style="background-image: url('https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=1600&q=80'); padding: calc(var(--spacing-xl) * 4) 0;">
     <div class="container text-center">
-      <h1 style="font-size: clamp(3rem, 6vw, 4.5rem);">Precision Print Manufacturing.</h1>
+      <h1>Premium Sticker & Decal Printing.</h1>
       <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto 2rem; color: rgba(255,255,255,0.9);">
-        Engineering high-performance labels and decals for global brands. From initial proof to final roll, we control
-        every detail.
+        Custom high-quality stickers and decals for your business. Fast turnaround, waterproof options, and bulk pricing for maximum ROI.
       </p>
       <div style="display: flex; gap: 1rem; justify-content: center;">
         <a href="contact.html" class="btn btn-primary">Start Your Order</a>
-        <a href="materials.html" class="btn btn-outline" style="border-color: white; color: white;">View Materials</a>
+        <a href="products.html" class="btn btn-outline" style="border-color: white; color: white;">Explore Products</a>
       </div>
     </div>
   </section>
 
-  <!-- Printing Solutions -->
+  <!-- Sticker Types -->
   <section class="section-surface">
     <div class="container">
       <div class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">
-        <h2>Engineered Solutions</h2>
+        <h2>Sticker Formats</h2>
+        <p class="text-muted">Choose the perfect format for your application and budget.</p>
       </div>
       <div class="grid grid-4">
-        <div class="card fade-in">
-          <h3>Product Label Printing</h3>
-          <p class="text-muted">Rigidly tested labels for demanding consumer environments.</p>
+        <div class="image-card fade-in">
+          <img src="https://images.pexels.com/photos/5872186/pexels-photo-5872186.jpeg" alt="Die-cut stickers">
+          <div class="image-card-overlay">
+            <h3>Die-Cut Stickers</h3>
+            <p>Custom shapes precision-cut to your design.</p>
+          </div>
         </div>
-        <div class="card fade-in">
-          <h3>Barcode & Inventory</h3>
-          <p class="text-muted">Thermal transfer and direct thermal compatible stocks.</p>
+        <div class="image-card fade-in">
+          <img src="https://images.unsplash.com/photo-1601646875323-956686121088?auto=format&fit=crop&w=600&q=80" alt="Kiss-cut stickers">
+          <div class="image-card-overlay">
+            <h3>Kiss-Cut Stickers</h3>
+            <p>Easy to peel, with a protective backing border.</p>
+          </div>
         </div>
-        <div class="card fade-in">
-          <h3>Promotional Decals</h3>
-          <p class="text-muted">UV-resistant inks and weatherproof vinyls.</p>
+        <div class="image-card fade-in">
+          <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=600&q=80" alt="Sticker Sheets">
+          <div class="image-card-overlay">
+            <h3>Sticker Sheets</h3>
+            <p>Multiple designs on a single cohesive page.</p>
+          </div>
         </div>
-        <div class="card fade-in">
-          <h3>Custom Die-Cut</h3>
-          <p class="text-muted">Laser and rotary die cutting for complex geometries.</p>
+        <div class="image-card fade-in">
+          <img src="https://images.pexels.com/photos/10507785/pexels-photo-10507785.jpeg" alt="Roll Labels">
+          <div class="image-card-overlay">
+            <h3>Roll Labels</h3>
+            <p>Ideal for rapid application and product packaging.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- How It Works -->
+  <!-- Business Use Cases -->
   <section class="section-light">
     <div class="container">
-      <h2 class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">The Production Process</h2>
-      <div class="grid grid-4">
-        <div class="step-card fade-in">
-          <img src="https://images.pexels.com/photos/5530196/pexels-photo-5530196.jpeg" alt="Design process"
-            style="width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;">
-          <h3>Upload Your Design</h3>
-          <p class="text-muted">Submit your vector files through our secure portal.</p>
+      <div class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">
+        <h2>Versatile Applications</h2>
+        <p class="text-muted">High-performance decals tailored for every business need.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card fade-in" style="flex-direction: row; text-align: left; align-items: flex-start; gap: var(--spacing-lg);">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=300&q=80" alt="Product Labels" style="width: 150px; height: 150px; object-fit: cover; flex-shrink: 0; border-radius: var(--radius-md);">
+          <div>
+            <h3>Product Packaging</h3>
+            <p class="text-muted">Durable, oil and water-resistant labels that elevate your product's shelf appeal. Ideal for cosmetics, food, and beverage industries.</p>
+          </div>
         </div>
-        <div class="step-card fade-in">
-          <img src="https://images.pexels.com/photos/4977410/pexels-photo-4977410.jpeg" alt="Material selection"
-            style="width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;">
-          <h3>Choose Material</h3>
-          <p class="text-muted">Select from our extensive library of substrates and adhesives.</p>
+        <div class="card fade-in" style="flex-direction: row; text-align: left; align-items: flex-start; gap: var(--spacing-lg);">
+          <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=300&q=80" alt="Promotional Swag" style="width: 150px; height: 150px; object-fit: cover; flex-shrink: 0; border-radius: var(--radius-md);">
+          <div>
+            <h3>Promotional Swag</h3>
+            <p class="text-muted">Boost brand awareness with premium die-cut stickers. Perfect for trade shows, giveaways, and customer appreciation inserts.</p>
+          </div>
         </div>
-        <div class="step-card fade-in">
-          <img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=600&q=80"
-            alt="Reviewing proofs"
-            style="width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;">
-          <h3>Approve Your Proof</h3>
-          <p class="text-muted">Review digital or physical proofs for color accuracy.</p>
+        <div class="card fade-in" style="flex-direction: row; text-align: left; align-items: flex-start; gap: var(--spacing-lg);">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=300&q=80" alt="Window Decals" style="width: 150px; height: 150px; object-fit: cover; flex-shrink: 0; border-radius: var(--radius-md);">
+          <div>
+            <h3>Storefront Window Decals</h3>
+            <p class="text-muted">Attract foot traffic with vibrant, UV-resistant window graphics. Available in opaque, clear, and perforated formats.</p>
+          </div>
         </div>
-        <div class="step-card fade-in">
-          <img src="https://images.pexels.com/photos/7843991/pexels-photo-7843991.jpeg" alt="Shipping boxes"
-            style="width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;">
-          <h3>Print & Deliver</h3>
-          <p class="text-muted">We manufacture your order and ship via expedited freight.</p>
+        <div class="card fade-in" style="flex-direction: row; text-align: left; align-items: flex-start; gap: var(--spacing-lg);">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=300&q=80" alt="Floor Decals" style="width: 150px; height: 150px; object-fit: cover; flex-shrink: 0; border-radius: var(--radius-md);">
+          <div>
+            <h3>Floor & Wall Graphics</h3>
+            <p class="text-muted">Guide customers or brand your space with heavy-duty, slip-resistant floor decals and removable wall stickers.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Quality Showcase -->
-  <section class="section-surface quality-section">
-    <div class="container hero-split">
-      <div class="quality-text fade-in">
-        <h2>Uncompromising Quality</h2>
-        <ul style="margin-bottom: 2rem;">
-          <li style="margin-bottom: 1rem;">
-            <strong>Print Sharpness:</strong> 1200 DPI resolution for crisp microscopic text.
-          </li>
-          <li style="margin-bottom: 1rem;">
-            <strong>Color Accuracy:</strong> Pantone matching system (PMS) integration.
-          </li>
-          <li style="margin-bottom: 1rem;">
-            <strong>Adhesive Quality:</strong> Formulations tested for extreme temperatures.
-          </li>
-          <li style="margin-bottom: 1rem;">
-            <strong>Finishing Quality:</strong> Flawless lamination and varnishing.
-          </li>
-        </ul>
-      </div>
-      <div class="quality-image fade-in">
-        <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=800&q=80"
-          alt="Print Quality Detail">
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Tiers -->
-  <section class="section-light">
-    <div class="container">
-      <h2 class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">Production Volume</h2>
-      <div class="grid grid-4">
-        <div class="pricing-card fade-in">
-          <h3>Starter</h3>
-          <p class="text-muted">For small batch releases and prototypes.</p>
-          <div class="price">Request Quote</div>
-          <a href="contact.html" class="btn btn-outline" style="width: 100%;">Contact Us</a>
-        </div>
-        <div class="pricing-card fade-in" style="border-color: var(--color-accent); box-shadow: var(--shadow-md);">
-          <h3>Business</h3>
-          <p class="text-muted">Standard runs for medium-sized operations.</p>
-          <div class="price">Request Quote</div>
-          <a href="contact.html" class="btn btn-primary" style="width: 100%;">Contact Us</a>
-        </div>
-        <div class="pricing-card fade-in">
-          <h3>Bulk</h3>
-          <p class="text-muted">High volume output with discounted unit costs.</p>
-          <div class="price">Request Quote</div>
-          <a href="contact.html" class="btn btn-outline" style="width: 100%;">Contact Us</a>
-        </div>
-        <div class="pricing-card fade-in">
-          <h3>Custom Volume</h3>
-          <p class="text-muted">Continuous supply chain integration.</p>
-          <div class="price">Request Quote</div>
-          <a href="contact.html" class="btn btn-outline" style="width: 100%;">Contact Us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
+  <!-- Materials & Finishes -->
   <section class="section-surface">
     <div class="container">
-      <h2 class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">Client Success</h2>
+      <div class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">
+        <h2>Premium Materials & Finishes</h2>
+        <p class="text-muted">Uncompromising quality with materials designed to last.</p>
+      </div>
       <div class="grid grid-3">
-        <div class="card fade-in">
-          <p style="font-style: italic; margin-bottom: 1.5rem;">"Apex completely streamlined our packaging process. The
-            label adhesion holds up perfectly in cold storage."</p>
-          <div style="display: flex; align-items: center; gap: 1rem;">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
-              alt="Sarah Jenkins" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
-            <div>
-              <strong style="display: block;">Sarah Jenkins</strong>
-              <span class="text-muted" style="font-size: 0.875rem;">Operations Manager, FreshFood Co.</span>
-            </div>
-          </div>
+        <div class="card fade-in" style="text-align: center;">
+          <h3 style="color: var(--color-accent);">Holographic</h3>
+          <p class="text-muted">Eye-catching iridescent effect that changes colors in the light.</p>
         </div>
-        <div class="card fade-in">
-          <p style="font-style: italic; margin-bottom: 1.5rem;">"The color consistency across a 500k unit run was
-            astonishing. Exactly matched our brand Pantone."</p>
-          <div style="display: flex; align-items: center; gap: 1rem;">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
-              alt="David Chen" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
-            <div>
-              <strong style="display: block;">David Chen</strong>
-              <span class="text-muted" style="font-size: 0.875rem;">Creative Director, Luxe Cosmetics</span>
-            </div>
-          </div>
+        <div class="card fade-in" style="text-align: center;">
+          <h3 style="color: var(--color-accent);">Matte Vinyl</h3>
+          <p class="text-muted">Elegant, non-reflective finish. Ideal for modern and minimal branding.</p>
         </div>
-        <div class="card fade-in">
-          <p style="font-style: italic; margin-bottom: 1.5rem;">"Fastest turnaround in the industry. They delivered our
-            promotional decals just in time for the expo."</p>
-          <div style="display: flex; align-items: center; gap: 1rem;">
-            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80"
-              alt="Amanda Reyes" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
-            <div>
-              <strong style="display: block;">Amanda Reyes</strong>
-              <span class="text-muted" style="font-size: 0.875rem;">Event Coordinator, TechSummit</span>
-            </div>
-          </div>
+        <div class="card fade-in" style="text-align: center;">
+          <h3 style="color: var(--color-accent);">Gloss Vinyl</h3>
+          <p class="text-muted">Vibrant and shiny. Best for making colors pop and resisting scratches.</p>
+        </div>
+        <div class="card fade-in" style="text-align: center;">
+          <h3 style="color: var(--color-accent);">Clear BOPP</h3>
+          <p class="text-muted">Transparent background for a seamless 'no-label' look on glass or plastic.</p>
+        </div>
+        <div class="card fade-in" style="text-align: center;">
+          <h3 style="color: var(--color-accent);">Metallic Foil</h3>
+          <p class="text-muted">Premium reflective foil effects perfect for luxury packaging.</p>
+        </div>
+        <div class="card fade-in" style="text-align: center;">
+          <h3 style="color: var(--color-accent);">Soft-Touch Matte</h3>
+          <p class="text-muted">A premium, velvety texture that feels luxurious to the touch.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Customization & Ordering -->
+  <section class="section-light">
+    <div class="container hero-split">
+      <div class="hero-content fade-in">
+        <h2>Complete Customization</h2>
+        <p class="text-muted" style="margin-bottom: 1.5rem;">
+          Your brand is unique, and your stickers should be too. We offer endless possibilities to ensure your vision comes to life exactly as intended.
+        </p>
+        <ul style="margin-bottom: 2rem; color: var(--color-text-muted);">
+          <li style="margin-bottom: 0.5rem;"><strong>Custom Sizes & Shapes:</strong> Precision laser cutting for any contour.</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Variable Data Printing:</strong> Serial numbers, unique barcodes, or individual names on every sticker.</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Split Backing:</strong> Custom back slits for easy peeling on die-cut stickers.</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Color Matching:</strong> Exact Pantone (PMS) matching for brand consistency.</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Request a Custom Quote</a>
+      </div>
+      <div class="hero-image fade-in">
+        <img src="https://images.unsplash.com/photo-1550537687-c9a0c270ba91?auto=format&fit=crop&w=800&q=80" alt="Custom printing tools">
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (Ordering Details) -->
+  <section class="section-surface">
+    <div class="container">
+      <h2 class="text-center fade-in" style="margin-bottom: var(--spacing-xl);">Streamlined Ordering</h2>
+      <div class="grid grid-4">
+        <div class="step-card fade-in">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--color-accent); margin-bottom: 0.5rem;">1</div>
+          <h3>Submit Artwork</h3>
+          <p class="text-muted">Upload your design and specify your material, size, and quantity.</p>
+        </div>
+        <div class="step-card fade-in">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--color-accent); margin-bottom: 0.5rem;">2</div>
+          <h3>Review Proof</h3>
+          <p class="text-muted">Approve the digital proof showing cut lines and bleed margins.</p>
+        </div>
+        <div class="step-card fade-in">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--color-accent); margin-bottom: 0.5rem;">3</div>
+          <h3>Production</h3>
+          <p class="text-muted">We manufacture your order with strict quality control in 2-4 days.</p>
+        </div>
+        <div class="step-card fade-in">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--color-accent); margin-bottom: 0.5rem;">4</div>
+          <h3>Fast Delivery</h3>
+          <p class="text-muted">Your order ships securely via tracked expedited freight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <script src="js/main.js"></script>
 </body>
-
 </html>
