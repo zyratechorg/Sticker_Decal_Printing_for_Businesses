@@ -125,6 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!hideGlobalNav) {
     document.body.insertAdjacentHTML('afterbegin', HEADER_HTML);
     document.body.insertAdjacentHTML('beforeend', FOOTER_HTML);
+    document.body.style.paddingTop = '60px';
   }
 
   // Theme Toggle Helper

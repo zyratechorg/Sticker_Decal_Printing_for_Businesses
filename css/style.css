@@ -298,15 +298,14 @@ section {
 .image-card:hover .image-card-overlay {
   opacity: 1;
 }
-  opacity: 1;
-}
 
 /* Header */
 .global-header {
-  position: -webkit-sticky;
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 100;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
   transition: background-color var(--transition);
@@ -317,7 +316,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
+  height: 60px;
 }
 .brand {
   font-size: 1.5rem;
